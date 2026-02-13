@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💗</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700&family=Prompt:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Prompt', 'Kanit', sans-serif;
+      background: #000;
+      color: white;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .active { display: flex; }
+
+    button {
+      padding: 12px 22px;
+      border-radius: 20px;
+      border: none;
+      background: #ffb6d9;
+      color: black;
+      font-size: 18px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    /* HACK SCREEN */
+    #hackScreen {
+      background: black;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hackText {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      font-size: 14px;
+      color: #ffb6d9;
+      white-space: pre-wrap;
+      opacity: 0.6;
+      animation: scrollHack 8s linear infinite;
+    }
+
+    @keyframes scrollHack {
+      from { transform: translateY(100%); }
+      to { transform: translateY(-100%); }
+    }
+
+    .glitch::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.05),
+        rgba(255,255,255,0.05) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      pointer-events: none;
+    }
+
+    /* PASSWORD */
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    /* QUESTION */
+    .choice {
+      font-size: 22px;
+      margin: 10px;
+      background: white;
+      color: black;
+      padding: 10px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    /* GALLERY */
+    .gallery img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      margin: 8px;
+      border-radius: 14px;
+    }
+
+    /* CHAT */
+    .chatBox {
+      width: 90%;
+      max-width: 400px;
+      height: 70vh;
+      background: #111;
+      border-radius: 20px;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      padding: 10px 14px;
+      border-radius: 16px;
+      max-width: 70%;
+      display: inline-block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .left { background: #333; align-self: flex-start; }
+    .right { background: #ffb6d9; color: black; align-self: flex-end; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HEART BOX */
+    .hearts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .heart {
+      width: 70px;
+      height: 70px;
+      background: pink;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 24px;
+    }
+
+    .timer { font-size: 28px; margin-top: 20px; }
+
+  </style>
+</head>
+<body>
+
+<!-- HACK PAGE -->
+<div class="page active glitch" id="hackScreen">
+  <div id="hackText"></div>
+  <h2 id="hackDone" style="display:none;">ระบบนี้ถูกแฮ็กด้วยเธอแล้ว 💗</h2>
+  <button id="enterBtn" style="display:none;" onclick="nextPage(1)">เข้าสู่ระบบหัวใจ</button>
+</div>
+
+<!-- PASSWORD -->
+<div class="page" id="page1">
+  <h2>ใส่รหัสผ่านก่อนนะ</h2>
+  <input id="pass" type="password" placeholder="รหัสลับ" />
+  <button onclick="checkPass()">ยืนยัน</button>
+</div>
+
+<!-- QUESTION -->
+<div class="page" id="page2">
+  <h2>ใครงอนบ่อยกว่า?</h2>
+  <div class="choice" onclick="wrong()">เธอ</div>
+  <div class="choice" onclick="nextPage(3)">เค้า</div>
+</div>
+
+<!-- GALLERY -->
+<div class="page" id="page3">
+  <h2>ความทรงจำของเรา</h2>
+  <div class="gallery">
+    <img src="https://picsum.photos/200?1">
+    <img src="https://picsum.photos/200?2">
+    <img src="https://picsum.photos/200?3">
+  </div>
+  <button onclick="nextPage(4)">ต่อไป</button>
+</div>
+
+<!-- DO NOT PRESS -->
+<div class="page" id="page4">
+  <h2>ห้ามกดนะ</h2>
+  <button onclick="alert('พี่แพ้หนูแล้วนะ 💗')">กด</button>
+  <button onclick="nextPage(5)">ไปต่อ</button>
+</div>
+
+<!-- CHAT -->
+<div class="page" id="page5">
+  <div class="chatBox" id="chat"></div>
+  <button onclick="nextPage(6)">ต่อไป</button>
+</div>
+
+<!-- TIMER + HEART -->
+<div class="page" id="page6">
+  <h2>เราอยู่ด้วยกันมาแล้ว</h2>
+  <div class="timer" id="timer"></div>
+  <div class="hearts">
+    <div class="heart" onclick="showLove()">💗</div>
+    <div class="heart" onclick="showLove()">💗</div>
+    <div class="heart" onclick="showLove()">💗</div>
+    <div class="heart" onclick="showLove()">💗</div>
+    <div class="heart" onclick="showLove()">💗</div>
+  </div>
+  <button onclick="nextPage(7)">หน้าสุดท้าย</button>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="page7" style="background:#000; color:#ffb6d9;">
+  <h1>ปีนี้…เป็นวาเลนไทน์ของกันอีกปีได้ไหม?</h1>
+  <button onclick="alert('รักนะ 💗')">ได้สิ</button>
+  <button onclick="alert('ก็ต้องได้อยู่แล้ว 😆')">ได้อยู่แล้ว</button>
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+
+/* HACK EFFECT */
+const hackText = document.getElementById('hackText');
+let txt = '';
+for (let i = 0; i < 200; i++) {
+  txt += 'ACCESSING HEART SYSTEM...\\n';
+}
+hackText.innerText = txt;
+
+setTimeout(() => {
+  document.getElementById('hackDone').style.display = 'block';
+  document.getElementById('enterBtn').style.display = 'block';
+}, 5000);
+
+/* NAV */
+function nextPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n)?.classList.add('active');
+}
+
+/* PASSWORD */
+function checkPass() {
+  if (document.getElementById('pass').value === '24062554') nextPage(2);
+  else alert('ผิดอะ งอนแล้ว 😤');
+}
+
+/* WRONG */
+function wrong() { alert('งอน 😤'); }
+
+/* CHAT */
+const messages = [
+  ['left','สวัสดี'],
+  ['right','ว่าไงง'],
+  ['left','คุยด้วยได้ไหม'],
+  ['right','ได้สิ 😊'],
+  ['left','งั้นคุยทุกวันเลยนะ'],
+  ['right','ตกลง 💗']
+];
+let i = 0;
+function showMsg(){
+  if(i>=messages.length) return;
+  const m = document.createElement('div');
+  m.className = 'msg ' + messages[i][0];
+  m.innerText = messages[i][1];
+  document.getElementById('chat').appendChild(m);
+  document.getElementById('chat').scrollTop = 9999;
+  i++;
+  setTimeout(showMsg,1000);
+}
+setTimeout(showMsg,1000);
+
+/* TIMER */
+const start = new Date('2024-06-24');
+setInterval(()=>{
+  const diff = new Date() - start;
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor(diff/3600000)%24;
+  const m = Math.floor(diff/60000)%60;
+  document.getElementById('timer').innerText = `${d} วัน ${h} ชั่วโมง ${m} นาที`;
+},1000);
+
+/* LOVE */
+function showLove(){ alert('คิดถึงนะ 💗'); }
+
+</script>
+
+</body>
+</html>
